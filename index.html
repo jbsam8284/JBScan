@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JB Scan</title>
+<meta name="description" content="JB Scan: scan pages with your phone camera, straighten and clean them, and save one PDF. On your own device; nothing is uploaded.">
+<meta name="theme-color" content="#5a6a12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JB Scan">
+<link rel="stylesheet" href="css/app.css">
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('sc-theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<script defer src="lib/pdf-lib.min.js"></script>
+<script defer src="js/engine.js"></script>
+<script defer src="js/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+  <a class="brand" href="#/">
+    <img src="icons/icon-192.png" alt="" width="30" height="30">
+    <span>JB Scan</span>
+  </a>
+  <div class="tools">
+    <button type="button" id="install-top" class="tool" hidden>Install</button>
+    <button type="button" id="theme" class="tool">Auto</button>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <p class="muted">Loading…</p>
+</main>
+<section id="cam" class="cam" hidden aria-label="Camera">
+  <video id="cam-video" playsinline muted autoplay></video>
+  <div class="cam-flash" id="cam-flash"></div>
+  <div class="cam-top"><span class="cam-count" id="cam-count">0 pages</span><button type="button" class="cam-btn" id="cam-torch" hidden aria-pressed="false">Light</button></div>
+  <p class="cam-msg" id="cam-msg" hidden></p>
+  <div class="cam-bar">
+    <div class="left"><button type="button" class="cam-btn" id="cam-cancel">Close</button></div>
+    <button type="button" class="shutter" id="cam-shoot" aria-label="Take a picture of the page"></button>
+    <div class="right"><img class="cam-thumb" id="cam-thumb" alt="" hidden><button type="button" class="cam-btn" id="cam-done">Done</button></div>
+  </div>
+</section>
+<input type="file" id="pick" accept="image/*,.heic,.heif" multiple hidden>
+<input type="file" id="pick-cam" accept="image/*" capture="environment" hidden>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="busy" class="busy" hidden><div class="busy-box" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span id="busy-text">Working…</span></div></div>
+<dialog id="ios-install" class="sheet" aria-labelledby="ios-install-title">
+  <h2 id="ios-install-title">Install on iPhone or iPad</h2>
+  <ol>
+    <li>Tap the <strong>Share</strong> button (the square with an arrow pointing up) in the browser bar.</li>
+    <li>Scroll down and tap <strong>Add to Home Screen</strong>.</li>
+    <li>Tap <strong>Add</strong>. JB Scan appears on your home screen and works offline.</li>
+  </ol>
+  <form method="dialog"><button class="primary" type="submit">OK</button></form>
+</dialog>
+<noscript><p class="notice-noscript">JB Scan needs JavaScript turned on.</p></noscript>
+</body>
+</html>
